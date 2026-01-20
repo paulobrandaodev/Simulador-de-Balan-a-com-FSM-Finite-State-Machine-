@@ -1,0 +1,424 @@
+/**
+ * styles.css
+ * 
+ * Estilos visuais para a aplicação de simulação de balança.
+ * Design moderno com cores indicativas para cada estado.
+ */
+
+/* ========================================
+   VARIÁVEIS E RESET
+   ======================================== */
+
+:root {
+    /* Cores principais */
+    --color-bg: #0f1419;
+    --color-bg-secondary: #192734;
+    --color-bg-tertiary: #22303c;
+    
+    /* Cores de texto */
+    --color-text: #ffffff;
+    --color-text-secondary: #8899a6;
+    --color-text-muted: #657786;
+    
+    /* Cores de estado */
+    --color-empty: #536471;
+    --color-unstable: #f7931a;
+    --color-weight: #00c853;
+    --color-weighing: #1da1f2;
+    
+    /* Cores de destaque */
+    --color-accent: #1da1f2;
+    --color-success: #00c853;
+    --color-warning: #f7931a;
+    
+    /* Bordas e sombras */
+    --border-radius: 12px;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    
+    /* Fontes */
+    --font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================
+   LAYOUT PRINCIPAL
+   ======================================== */
+
+body {
+    font-family: var(--font-sans);
+    background: var(--color-bg);
+    color: var(--color-text);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-success));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    color: var(--color-text-secondary);
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   INSTRUÇÕES
+   ======================================== */
+
+.instructions {
+    background: var(--color-bg-secondary);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid var(--color-bg-tertiary);
+}
+
+.instructions h3 {
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: var(--color-accent);
+}
+
+.key-list {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.key-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.key {
+    background: var(--color-bg-tertiary);
+    border: 1px solid var(--color-text-muted);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.key-desc {
+    color: var(--color-text-secondary);
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   PAINEL DE ESTADO
+   ======================================== */
+
+.status-panel {
+    background: var(--color-bg-secondary);
+    border-radius: var(--border-radius);
+    padding: 25px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border: 1px solid var(--color-bg-tertiary);
+}
+
+.status-item {
+    text-align: center;
+}
+
+.status-label {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.current-reading {
+    font-family: var(--font-mono);
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    transition: color 0.2s ease;
+}
+
+.current-reading.reading-empty {
+    color: var(--color-empty);
+}
+
+.current-reading.reading-unstable {
+    color: var(--color-unstable);
+    animation: pulse 0.5s infinite alternate;
+}
+
+.current-reading.reading-weight {
+    color: var(--color-weight);
+}
+
+@keyframes pulse {
+    from { opacity: 1; }
+    to { opacity: 0.6; }
+}
+
+#state-indicator {
+    padding: 15px 25px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+#state-indicator.state-sem-peso {
+    background: linear-gradient(135deg, #536471, #3d4d59);
+    box-shadow: 0 0 20px rgba(83, 100, 113, 0.3);
+}
+
+#state-indicator.state-estabilizando {
+    background: linear-gradient(135deg, #f7931a, #e67e22);
+    box-shadow: 0 0 20px rgba(247, 147, 26, 0.4);
+    animation: glow-warning 1s infinite alternate;
+}
+
+#state-indicator.state-pesando {
+    background: linear-gradient(135deg, #00c853, #00a843);
+    box-shadow: 0 0 20px rgba(0, 200, 83, 0.4);
+}
+
+@keyframes glow-warning {
+    from { box-shadow: 0 0 20px rgba(247, 147, 26, 0.4); }
+    to { box-shadow: 0 0 30px rgba(247, 147, 26, 0.6); }
+}
+
+#state-text {
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* ========================================
+   GRID DE COLUNAS
+   ======================================== */
+
+.columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+@media (max-width: 768px) {
+    .columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+.column {
+    background: var(--color-bg-secondary);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    border: 1px solid var(--color-bg-tertiary);
+}
+
+.column-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--color-bg-tertiary);
+}
+
+.column-title {
+    font-size: 1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.column-count {
+    background: var(--color-bg-tertiary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+/* ========================================
+   LISTAS
+   ======================================== */
+
+.readings-list,
+.captured-list {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-bg-tertiary) transparent;
+}
+
+.readings-list::-webkit-scrollbar,
+.captured-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.readings-list::-webkit-scrollbar-thumb,
+.captured-list::-webkit-scrollbar-thumb {
+    background: var(--color-bg-tertiary);
+    border-radius: 3px;
+}
+
+/* ========================================
+   ITENS DE LEITURA
+   ======================================== */
+
+.reading-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    background: var(--color-bg);
+    transition: all 0.2s ease;
+}
+
+.reading-item:last-child {
+    background: var(--color-bg-tertiary);
+}
+
+.reading-time {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.reading-value {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.reading-item.reading-empty .reading-value {
+    color: var(--color-empty);
+}
+
+.reading-item.reading-unstable .reading-value {
+    color: var(--color-unstable);
+}
+
+.reading-item.reading-weight .reading-value {
+    color: var(--color-weight);
+}
+
+/* ========================================
+   ITENS CAPTURADOS
+   ======================================== */
+
+.captured-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(0, 200, 83, 0.1), rgba(0, 200, 83, 0.05));
+    border: 1px solid rgba(0, 200, 83, 0.2);
+    transition: all 0.3s ease;
+}
+
+.captured-item.new-item {
+    animation: slide-in 0.3s ease;
+    background: linear-gradient(135deg, rgba(0, 200, 83, 0.2), rgba(0, 200, 83, 0.1));
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.captured-time {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.captured-weight {
+    font-family: var(--font-mono);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-success);
+    letter-spacing: 2px;
+}
+
+/* ========================================
+   ESTADO VAZIO
+   ======================================== */
+
+.empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--color-text-muted);
+}
+
+.empty-state-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.empty-state-text {
+    font-size: 0.9rem;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-bg-tertiary);
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+footer a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}

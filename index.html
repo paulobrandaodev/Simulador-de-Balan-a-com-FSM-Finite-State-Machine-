@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Balança com FSM</title>
+    
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1>⚖️ Simulador de Balança</h1>
+            <p class="subtitle">Sistema de captura de peso com Máquina de Estados Finitos (FSM)</p>
+        </header>
+        
+        <!-- Instruções de Teclado -->
+        <section class="instructions">
+            <h3>🎮 Controles do Teclado</h3>
+            <div class="key-list">
+                <div class="key-item">
+                    <span class="key">Nenhuma tecla</span>
+                    <span class="key-desc">→ Sem peso (000000)</span>
+                </div>
+                <div class="key-item">
+                    <span class="key">I</span>
+                    <span class="key-desc">→ Balança instável (IIIIII)</span>
+                </div>
+                <div class="key-item">
+                    <span class="key">I</span> + <span class="key">P</span>
+                    <span class="key-desc">→ Peso aleatório (>3000g)</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Painel de Status -->
+        <section class="status-panel">
+            <div class="status-item">
+                <div class="status-label">Leitura Atual</div>
+                <div id="current-reading" class="current-reading reading-empty">000000</div>
+            </div>
+            
+            <div class="status-item">
+                <div class="status-label">Estado da FSM</div>
+                <div id="state-indicator" class="state-sem-peso">
+                    <span id="state-text">⚪ SEM PESO</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Colunas de Dados -->
+        <div class="columns">
+            <!-- Coluna Esquerda: Todas as Leituras -->
+            <div class="column">
+                <div class="column-header">
+                    <h2 class="column-title">
+                        📊 Leituras em Tempo Real
+                    </h2>
+                    <span class="column-count">
+                        Últimas <span id="readings-count">0</span>
+                    </span>
+                </div>
+                <ul id="readings-list" class="readings-list">
+                    <!-- Leituras serão inseridas aqui via JavaScript -->
+                </ul>
+            </div>
+            
+            <!-- Coluna Direita: Pesos Capturados -->
+            <div class="column">
+                <div class="column-header">
+                    <h2 class="column-title">
+                        ✅ Pesos Capturados (FSM)
+                    </h2>
+                    <span class="column-count">
+                        Total: <span id="captured-count">0</span>
+                    </span>
+                </div>
+                <ul id="captured-list" class="captured-list">
+                    <!-- Placeholder para estado vazio -->
+                    <li class="empty-state">
+                        <div class="empty-state-icon">📭</div>
+                        <div class="empty-state-text">
+                            Nenhum peso capturado ainda.<br>
+                            Pressione <strong>I + P</strong> para pesar algo.
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer>
+            <p>
+                Desenvolvido com JavaScript vanilla seguindo princípios 
+                <strong>SOLID</strong> • 
+                <a href="https://github.com" target="_blank">Ver código fonte</a>
+            </p>
+        </footer>
+    </div>
+    
+    <!-- Scripts (ordem importante: dependências primeiro) -->
+    <script src="scaleSimulator.js"></script>
+    <script src="stateMachine.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
